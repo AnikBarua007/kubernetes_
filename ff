@@ -1,0 +1,175 @@
+#include <iostream>
+using namespace std;
+
+
+void BubbleSort(int arr[], int n)// 6 5 7 4 3 2 1
+{
+    for (int i = 0; i < n-1; i++)
+    {
+        for (int j = 0; j < n - 1; j++)
+        {
+            // //Ascending:
+            if(arr[j]>arr[j+1])
+            {
+                swap(arr[j],arr[j+1]);
+            }
+
+            // // Descending:
+            // if (arr[j] < arr[j + 1])
+            // {
+            //     swap(arr[j + 1], arr[j]);
+            // }
+        }
+    }
+    for (int i = 0; i < n; i++)
+    {
+        cout << arr[i] << " ";
+    }
+}
+
+
+void SelectionSort(int arr[], int n)
+{
+    for (int i = 0; i < n - 1; i++)
+    {
+        int minI=i;
+        //int maxI = i;
+        for (int j = i + 1; j < n; j++)
+        {
+            //Aseneding
+             if(arr[j]<arr[minI])
+             {
+                 minI=j;
+             }
+
+            // // Desending
+            // if (arr[j] > arr[maxI])
+            // {
+            //     maxI = j;
+            // }
+        }
+        
+        
+        swap(arr[i],arr[minI]);
+        
+        //swap(arr[i], arr[maxI]);
+    }
+    for (int k = 0; k < n; k++)
+    {
+        cout << arr[k] << " ";
+    }
+
+    // int start = 0, end = n - 1;
+    // while(start < end)
+    // {
+    //     int minI = start, maxI = start;
+    //     // Find both min and max in the current range
+    //     for(int i = start; i <= end; i++)
+    //     {
+    //         if(arr[i] < arr[minI])
+    //             minI = i;
+    //         if(arr[i] > arr[maxI])
+    //             maxI = i;
+    //     }
+    //     // Swap min with start
+    //     swap(arr[start], arr[minI]);
+    //     // If the max element was at the start, update maxI
+    //     if(maxI == start)
+    //         maxI = minI;
+    //     // Swap max with end
+    //     swap(arr[end], arr[maxI]);
+    //     start++;
+    //     end--;
+}
+
+
+void InsertionSort(int arr[], int n)
+{
+    for(int i = 0; i < n; i++)   // start from 1
+    {
+        int key = arr[i];
+        int j = i-1;           // start checking from previous index
+
+        while(j >= 0 && arr[j] > key)
+        {
+            arr[j + 1] = arr[j]; // shift right
+            j--;
+        }
+
+        // descending
+        // while(j >= 0 && arr[j] < key)
+        // {
+        //     arr[j + 1] = arr[j];
+        //     j--;
+        // }
+
+        arr[j + 1] = key;        // place key
+    }
+
+    for (int k = 0; k < n; k++)
+    {
+        cout << arr[k] << " ";
+    }
+}
+
+
+int LinearSearch(int arr[], int n, int target)
+{
+
+    for(int i=0;i<n;i++)
+    {   
+        if(arr[i]==target)
+        {
+            cout<<arr[i]<<"Found"<<endl;
+            return 1;
+        }    
+    }
+    return -1;
+}
+
+
+void BinarySearch(int arr[],int n, int target)
+{
+    int first=0;
+    int last=n-1;
+    while(first<=last)
+    {
+        int mid=(first+last)/2;
+        if(arr[mid]==target)
+        {
+            cout<<"Found"<<mid<<endl;
+            return ;
+        }else if(target<=arr[mid])
+        {
+            last=mid-1;
+        }else
+        {
+            first=mid+1;
+        }
+    }
+
+    cout<<"Not Found"<<endl;
+
+    
+}
+
+
+int main()
+{
+    int iii[10] = {10, 4, 56, 99, 34, 45, 67, 12, 17, 42};
+    int i = sizeof(iii) / sizeof(i);
+
+    int jjj[10]={44,48,55,63,71,73,78,79,88,90};
+    int j=sizeof(jjj)/sizeof(j);
+
+
+    //BubbleSort(iii,i);
+    //  SelectionSort(iii,i);
+    //InsertionSort(iii,i);
+    //LinearSearch(iii,i,17);
+    
+    
+    BinarySearch(jjj,j,12);
+
+    return 0;
+}
